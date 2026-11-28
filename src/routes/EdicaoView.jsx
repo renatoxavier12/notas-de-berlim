@@ -4,7 +4,7 @@ import { MapPinned } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { normalizeLanguage } from '../i18n'
 import LOCATIONS from '../locations.json'
-import { EDICOES, absoluteUrl, formatEditionDate, formatEditionNumber, formatEditionRelativeDate, getCookie, getEditionAroundReadings, getEditionCopy, getGlossaryTerms, getLocal, getMarkdownForEdicao, normalizeEmail, readingTime, setCookie, setLocal } from '../lib/site'
+import { EDICOES, absoluteUrl, formatEditionDate, formatEditionNumber, formatEditionRelativeDate, getEditionAroundReadings, getEditionCopy, getGlossaryTerms, getLocal, getMarkdownForEdicao, normalizeEmail, readingTime, setLocal } from '../lib/site'
 
 function EdicaoGate({ onUnlock }) {
   const { t } = useTranslation()

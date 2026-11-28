@@ -1,9 +1,10 @@
+import { isAdmin } from './_admin.js'
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', 'https://notasdeberlim.com')
 
   // Proteção: verificar secret do admin
-  const secret = req.headers['x-admin-secret'] || req.query.secret
-  if (secret !== process.env.GITHUB_WEBHOOK_SECRET) {
+  if (!isAdmin(req)) {
     return res.status(401).json({ error: 'Não autorizado' })
   }
 

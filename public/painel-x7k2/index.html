@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" translate="no">
 <head>
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Notas de Berlim — Admin</title>
@@ -130,7 +131,7 @@
 
     async function loadAudience() {
       try {
-        const res = await fetch('/api/audience?secret=' + adminSecret, {
+        const res = await fetch('/api/audience', {
           headers: { 'x-admin-secret': adminSecret }
         });
         if (!res.ok) throw new Error('Auth failed');
@@ -171,7 +172,7 @@
     async function loadComments() {
       const list = document.querySelector('#comments-list');
       try {
-        const res = await fetch('/api/comments?action=admin_list&secret=' + adminSecret, {
+        const res = await fetch('/api/comments?action=admin_list', {
           headers: { 'x-admin-secret': adminSecret }
         });
         if (!res.ok) throw new Error('Auth failed');

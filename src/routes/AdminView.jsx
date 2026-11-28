@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { EDICOES } from '../lib/site'
 import '../admin.css'
 
@@ -119,21 +119,19 @@ function EditorScreen({ password }) {
   const [autoTeaser, setAutoTeaser] = useState(true)
   const textareaRef = useRef(null)
 
-  // Auto-generate teaser from first paragraph
-  useEffect(() => {
-    if (!autoTeaser) return
-    const first = body.split(/\n\n/)[0]?.replace(/[*_`#[\]]/g, '').trim() ?? ''
-    if (first) setTeaser(first.slice(0, 160))
-  }, [body, autoTeaser])
+  // Teaser automático: primeiro parágrafo, até o autor editar à mão
+  const autoTeaserText = (body.split(/\n\n/)[0]?.replace(/[*_`#[\]]/g, '').trim() ?? '').slice(0, 160)
+  const teaserValue = autoTeaser ? (autoTeaserText || teaser) : teaser
 
-  // Auto-update numero when serie changes
-  useEffect(() => {
-    setNumero(nextNumero(serie) ?? '')
-  }, [serie])
+  // Trocar a série recalcula o número
+  function changeSerie(next) {
+    setSerie(next)
+    setNumero(nextNumero(next) ?? '')
+  }
 
   const slug = slugify(title) || 'nova-edicao'
 
-  const markdown = buildFrontmatter({ id, title, data, bairro, teaser, capa, serie, numero }) + '\n\n' + body
+  const markdown = buildFrontmatter({ id, title, data, bairro, teaser: teaserValue, capa, serie, numero }) + '\n\n' + body
 
   async function handlePublish() {
     if (!title.trim()) return setErrorMsg('Título obrigatório.')
@@ -219,7 +217,7 @@ function EditorScreen({ password }) {
           <select
             className="admin-select"
             value={serie}
-            onChange={e => setSerie(e.target.value)}
+            onChange={e => changeSerie(e.target.value)}
           >
             {SERIES.map(s => (
               <option key={s.value} value={s.value}>{s.label}</option>
@@ -245,7 +243,7 @@ function EditorScreen({ password }) {
           <textarea
             className="admin-input admin-teaser"
             placeholder="Teaser"
-            value={teaser}
+            value={teaserValue}
             rows={2}
             onChange={e => { setAutoTeaser(false); setTeaser(e.target.value) }}
           />

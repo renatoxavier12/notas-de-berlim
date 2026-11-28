@@ -21,6 +21,8 @@ export default async function handler(req, res) {
     { loc: 'https://notasdeberlim.com/', priority: '1.0', changefreq: 'weekly' },
     { loc: 'https://notasdeberlim.com/sobre', priority: '0.5', changefreq: 'monthly' },
     { loc: 'https://notasdeberlim.com/mapa', priority: '0.5', changefreq: 'monthly' },
+    { loc: 'https://notasdeberlim.com/diario', priority: '0.6', changefreq: 'weekly' },
+    { loc: 'https://notasdeberlim.com/apoiar', priority: '0.3', changefreq: 'yearly' },
   ]
 
   const edicaoUrls = slugs.map(slug => ({

@@ -1,5 +1,3 @@
-/* global process */
-
 export const config = {
   matcher: ['/edicoes/:slug*'],
 }

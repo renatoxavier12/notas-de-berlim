@@ -1,3 +1,4 @@
+import { isAdmin } from './_admin.js'
 
 const KV_REST_API_URL = process.env.KV_REST_API_URL;
 const KV_REST_API_TOKEN = process.env.KV_REST_API_TOKEN;
@@ -24,8 +25,7 @@ export default async function handler(req, res) {
     try {
       if (action === 'admin_list') {
         // Proteção: requer secret do admin
-        const secret = req.headers['x-admin-secret'] || req.query.secret;
-        if (secret !== process.env.GITHUB_WEBHOOK_SECRET) {
+        if (!isAdmin(req)) {
           return res.status(401).json({ error: 'Não autorizado' });
         }
         const keys = await kv('keys', 'comment:*');
@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     try {
       if (action === 'approve' || action === 'delete') {
         // Moderação via Admin — requer secret
-        if (req.headers['x-admin-secret'] !== process.env.GITHUB_WEBHOOK_SECRET) {
+        if (!isAdmin(req)) {
           return res.status(401).json({ error: 'Unauthorized' });
         }
         const key = `comment:${slug}:${id}`;
@@ -75,7 +75,8 @@ export default async function handler(req, res) {
       }
 
       // Novo comentário
-      const { name, text, email, honeypot } = req.body;
+      // O e-mail do formulário não é guardado de propósito.
+      const { name, text, honeypot } = req.body;
 
       // Honeypot check (spam protection)
       if (honeypot) {

@@ -29,3 +29,12 @@ dist-ssr
 .env.*.local
 .vercel
 .env*.local
+
+# Rascunhos e originais (não vão para o repositório público)
+rascunhos/
+*.pages
+*.docx
+*.HEIC
+*.heic
+*.MOV
+/hero.jpg

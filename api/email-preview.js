@@ -1,11 +1,10 @@
-/* global Buffer, process */
-
 import { buildEmailContent } from '../src/lib/_email.js'
+import { isAdmin } from './_admin.js'
 
 export default async function handler(req, res) {
-  const { slug, secret } = req.query
+  const { slug } = req.query
 
-  if (secret !== process.env.GITHUB_WEBHOOK_SECRET) {
+  if (!isAdmin(req)) {
     return res.status(401).send('Não autorizado')
   }
 
