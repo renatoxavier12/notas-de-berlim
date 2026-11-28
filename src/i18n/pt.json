@@ -157,5 +157,31 @@
     "copy": "Copiar chave PIX",
     "copied": "✓ Chave PIX copiada",
     "note": "Qualquer valor, uma vez só ou quando quiser."
+  },
+  "line": {
+    "direction": "sentido Warschauer Str.",
+    "titleStart": "Cada texto é uma",
+    "titleEnd": "estação",
+    "lede": "Notas sobre viver em Berlim, organizadas como uma linha de metrô. A próxima parada já tem nome.",
+    "legendStop": "edição publicada",
+    "legendNow": "você está aqui",
+    "legendNext": "próxima estação",
+    "nextLabel": "Próxima estação · dez 2026",
+    "nextName": "Londres",
+    "transfer": "Baldeação",
+    "nextTeaser": "O caderno continua do outro lado do Canal.",
+    "seeArchive": "Ver o índice completo"
+  },
+  "archive": {
+    "titleStart": "Um caderno aberto sobre viver em",
+    "titleEnd": "Berlim",
+    "kicker": "Índice · Kreuzberg, desde março de 2026",
+    "lede": "Ensaios curtos sobre o detalhe do detalhe: a leiteira, o Kiez, o que se compra e o que se perde.",
+    "statEditions": "edições",
+    "statNotes": "notas",
+    "statDog": "cachorro",
+    "colDate": "Data",
+    "colTitle": "Título",
+    "colSeries": "Série"
   }
 }

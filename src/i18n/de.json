@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "Notizen aus Berlin",
+    "name": "Notas de Berlim",
     "description": "Essays über das Leben in Berlin."
   },
   "nav": {
@@ -18,7 +18,7 @@
   },
   "home": {
     "kicker": "BERLIN, 2026",
-    "title": "Notizen aus Berlin",
+    "title": "Notas de Berlim",
     "subtitle": "Essays über das Leben in Berlin.",
     "editions": "AUSGABEN",
     "allKiezes": "Alle Kieze",
@@ -39,7 +39,7 @@
     "kicker": "DER AUTOR",
     "name": "Renato Xavier",
     "bio1": "Postdoktorand am CEBRAP/FAPESP und Gastforscher am Ibero-Amerikanischen Institut (IAI) in Berlin. Er forscht zu politischer Theorie und internationalen Beziehungen mit Fokus auf W.E.B. Du Bois, Algorithmen und Rasse. Im März 2026 kamen wir in Kreuzberg an: Bia, Tiãozinho (unser deutscher Spitz) und ich. Mit Koffern, aber ohne Milchkanne.",
-    "bio2": "Notizen aus Berlin ist ein offenes Notizbuch ohne Seiten.",
+    "bio2": "Notas de Berlim ist ein offenes Notizbuch ohne Seiten.",
     "support": "Unterstütze mich",
     "published": "VERÖFFENTLICHTE AUSGABEN",
     "photoAlt": "Renato Xavier und Tião"
@@ -107,10 +107,10 @@
     "translationFallback": "Die Übersetzung ist noch nicht fertig. Bis dahin bleibt der portugiesische Originaltext hier lesbar."
   },
   "meta": {
-    "mapTitle": "Karte | Notizen aus Berlin",
-    "mapDescription": "In den Ausgaben von Notizen aus Berlin erwähnte Orte auf einer interaktiven Karte.",
-    "aboutTitle": "Über | Notizen aus Berlin",
-    "aboutDescription": "Lerne den Autor kennen und sieh dir die veröffentlichten Ausgaben von Notizen aus Berlin an."
+    "mapTitle": "Karte | Notas de Berlim",
+    "mapDescription": "In den Ausgaben von Notas de Berlim erwähnte Orte auf einer interaktiven Karte.",
+    "aboutTitle": "Über | Notas de Berlim",
+    "aboutDescription": "Lerne den Autor kennen und sieh dir die veröffentlichten Ausgaben von Notas de Berlim an."
   },
   "editions": {
     "primeira-semana": {
@@ -148,11 +148,37 @@
     "kicker": "DAS PROJEKT UNTERSTÜTZEN",
     "title": "Dieses Projekt gibt es, weil du es liest.",
     "subtitle": "Eine kleine Geste hält das Notizbuch am Leben.",
-    "p1": "Notizen aus Berlin hat keine Werbung. Keine Paywall. Keinen Algorithmus, der dich festhalten will. Es ist ein offenes Notizbuch, Texte über das Leben in Berlin, schnell geschrieben zwischen einer Recherche und der nächsten, zwischen Supermarkt und U-Bahn.",
+    "p1": "Notas de Berlim hat keine Werbung. Keine Paywall. Keinen Algorithmus, der dich festhalten will. Es ist ein offenes Notizbuch, Texte über das Leben in Berlin, schnell geschrieben zwischen einer Recherche und der nächsten, zwischen Supermarkt und U-Bahn.",
     "p2": "Das am Leben zu halten kostet wenig Geld und viel Zeit. Wenn dich eine Ausgabe zum Lächeln oder Nachdenken gebracht hat, oder neugierig auf einen Ort, an dem du nie warst, kannst du mit einem beliebigen Betrag etwas zurückgeben.",
     "p3": "Jede Unterstützung geht direkt ins Projekt, in Hosting und Domain, und dahin, dass ich weiterschreiben kann, ohne daraus eine Pflicht zu machen.",
     "copy": "PIX-Schlüssel kopieren",
     "copied": "✓ PIX-Schlüssel kopiert",
     "note": "Jeder Betrag, einmalig oder wann immer du willst. PIX ist ein brasilianisches Zahlungssystem."
+  },
+  "line": {
+    "direction": "Richtung Warschauer Str.",
+    "titleStart": "Jeder Text ist ein",
+    "titleEnd": "Bahnhof",
+    "lede": "Notizen über das Leben in Berlin, angeordnet wie eine U-Bahn-Linie. Die nächste Station hat schon einen Namen.",
+    "legendStop": "veröffentlichte Ausgabe",
+    "legendNow": "Sie sind hier",
+    "legendNext": "nächste Station",
+    "nextLabel": "Nächste Station · Dez. 2026",
+    "nextName": "London",
+    "transfer": "Umsteigen",
+    "nextTeaser": "Das Notizbuch geht auf der anderen Seite des Ärmelkanals weiter.",
+    "seeArchive": "Zum vollständigen Index"
+  },
+  "archive": {
+    "titleStart": "Ein offenes Notizbuch über das Leben in",
+    "titleEnd": "Berlin",
+    "kicker": "Index · Kreuzberg, seit März 2026",
+    "lede": "Kurze Essays über das Detail im Detail: die Milchkanne, der Kiez, was man kauft und was man verliert.",
+    "statEditions": "Ausgaben",
+    "statNotes": "Notizen",
+    "statDog": "Hund",
+    "colDate": "Datum",
+    "colTitle": "Titel",
+    "colSeries": "Reihe"
   }
 }

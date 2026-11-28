@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "Notes from Berlin",
+    "name": "Notas de Berlim",
     "description": "Essays on life in Berlin."
   },
   "nav": {
@@ -18,7 +18,7 @@
   },
   "home": {
     "kicker": "BERLIN, 2026",
-    "title": "Notes from Berlin",
+    "title": "Notas de Berlim",
     "subtitle": "Essays on life in Berlin.",
     "editions": "EDITIONS",
     "allKiezes": "All Kieze",
@@ -39,7 +39,7 @@
     "kicker": "THE AUTHOR",
     "name": "Renato Xavier",
     "bio1": "Postdoctoral researcher at CEBRAP/FAPESP and visiting scholar at the Ibero-Amerikanisches Institut (IAI) in Berlin. He researches political theory and international relations, with a focus on W.E.B. Du Bois, algorithms, and race. In March 2026, we arrived in Kreuzberg: Bia, Tiãozinho (our German Spitz), and me. With luggage and no milk pot.",
-    "bio2": "Notes from Berlin is an open notebook without pages.",
+    "bio2": "Notas de Berlim is an open notebook without pages.",
     "support": "Support me",
     "published": "PUBLISHED EDITIONS",
     "photoAlt": "Renato Xavier and Tião"
@@ -107,10 +107,10 @@
     "translationFallback": "The translation is not ready yet. In the meantime, the original Portuguese text remains available here."
   },
   "meta": {
-    "mapTitle": "Map | Notes from Berlin",
-    "mapDescription": "Places mentioned in Notes from Berlin on an interactive map.",
-    "aboutTitle": "About | Notes from Berlin",
-    "aboutDescription": "Meet the author and browse the published editions of Notes from Berlin."
+    "mapTitle": "Map | Notas de Berlim",
+    "mapDescription": "Places mentioned in Notas de Berlim on an interactive map.",
+    "aboutTitle": "About | Notas de Berlim",
+    "aboutDescription": "Meet the author and browse the published editions of Notas de Berlim."
   },
   "editions": {
     "primeira-semana": {
@@ -148,11 +148,37 @@
     "kicker": "SUPPORT THE PROJECT",
     "title": "This project exists because you read it.",
     "subtitle": "A small gesture keeps the notebook alive.",
-    "p1": "Notes from Berlin has no ads. No paywall. No algorithm trying to hook you. It is an open notebook, texts about living in Berlin, written in a hurry between one piece of research and the next, between a supermarket and a U-Bahn.",
+    "p1": "Notas de Berlim has no ads. No paywall. No algorithm trying to hook you. It is an open notebook, texts about living in Berlin, written in a hurry between one piece of research and the next, between a supermarket and a U-Bahn.",
     "p2": "Keeping it alive costs a little money and a lot of time. If an edition made you smile, think, or feel curious about a place you have never been, you can give back with any amount.",
     "p3": "All support goes straight to the project, hosting, the domain, and to letting me keep writing without turning it into an obligation.",
     "copy": "Copy PIX key",
     "copied": "✓ PIX key copied",
     "note": "Any amount, once or whenever you like. PIX is a Brazilian payment system."
+  },
+  "line": {
+    "direction": "towards Warschauer Str.",
+    "titleStart": "Every piece is a",
+    "titleEnd": "station",
+    "lede": "Notes on living in Berlin, laid out like a U-Bahn line. The next stop already has a name.",
+    "legendStop": "published edition",
+    "legendNow": "you are here",
+    "legendNext": "next station",
+    "nextLabel": "Next station · Dec 2026",
+    "nextName": "London",
+    "transfer": "Change here",
+    "nextTeaser": "The notebook continues across the Channel.",
+    "seeArchive": "See the full index"
+  },
+  "archive": {
+    "titleStart": "An open notebook about living in",
+    "titleEnd": "Berlin",
+    "kicker": "Index · Kreuzberg, since March 2026",
+    "lede": "Short essays on the detail of the detail: the milk pot, the Kiez, what you buy and what you lose.",
+    "statEditions": "editions",
+    "statNotes": "notes",
+    "statDog": "dog",
+    "colDate": "Date",
+    "colTitle": "Title",
+    "colSeries": "Series"
   }
 }
