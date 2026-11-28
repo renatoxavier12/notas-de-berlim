@@ -155,20 +155,6 @@
     "copied": "✓ PIX-Schlüssel kopiert",
     "note": "Jeder Betrag, einmalig oder wann immer du willst. PIX ist ein brasilianisches Zahlungssystem."
   },
-  "line": {
-    "direction": "Richtung Warschauer Str.",
-    "titleStart": "Jeder Text ist ein",
-    "titleEnd": "Bahnhof",
-    "lede": "Notizen über das Leben in Berlin, angeordnet wie eine U-Bahn-Linie. Die nächste Station hat schon einen Namen.",
-    "legendStop": "veröffentlichte Ausgabe",
-    "legendNow": "Sie sind hier",
-    "legendNext": "nächste Station",
-    "nextLabel": "Nächste Station · Dez. 2026",
-    "nextName": "London",
-    "transfer": "Umsteigen",
-    "nextTeaser": "Das Notizbuch geht auf der anderen Seite des Ärmelkanals weiter.",
-    "seeArchive": "Zum vollständigen Index"
-  },
   "archive": {
     "titleStart": "Ein offenes Notizbuch über das Leben in",
     "titleEnd": "Berlin",

@@ -12,7 +12,6 @@ const MapaView = lazy(() => import('./routes/MapaView'))
 const SobreView = lazy(() => import('./routes/SobreView'))
 const ApoiarView = lazy(() => import('./routes/ApoiarView'))
 const DiarioView = lazy(() => import('./routes/DiarioView'))
-const ArquivoView = lazy(() => import('./routes/ArquivoView'))
 
 function Nav({ view, edicaoAtiva, setView, dark, setDark }) {
   const { t } = useTranslation()
@@ -76,8 +75,8 @@ function Nav({ view, edicaoAtiva, setView, dark, setDark }) {
       </button>
       <div className={`nav-links ${mobileMenuOpen ? 'nav-links-open' : ''}`}>
         <button
-          className={view === 'arquivo' || view === 'edicao' ? 'active' : ''}
-          onClick={() => navigate('arquivo')}
+          className={view === 'home' || view === 'edicao' ? 'active' : ''}
+          onClick={() => navigate('home')}
         >
           {t('nav.archive')}
         </button>
@@ -126,7 +125,6 @@ function routeStateFromPath(pathname) {
     }
   }
 
-  if (pathname === '/arquivo') return { view: 'arquivo', edicao: null }
   if (pathname === '/mapa') return { view: 'mapa', edicao: null }
   if (pathname === '/sobre') return { view: 'sobre', edicao: null }
   if (pathname === '/apoiar') return { view: 'apoiar', edicao: null }
@@ -191,7 +189,6 @@ function SiteApp() {
   useEffect(() => {
     let newPath = '/'
     if (view === 'edicao' && edicaoAtiva) newPath = `/edicoes/${edicaoAtiva.slug}`
-    if (view === 'arquivo') newPath = '/arquivo'
     if (view === 'mapa') newPath = '/mapa'
     if (view === 'sobre') newPath = '/sobre'
     if (view === 'apoiar') newPath = '/apoiar'
@@ -212,9 +209,6 @@ function SiteApp() {
         )}
         {view === 'edicao' && edicaoAtiva && (
           <EdicaoView edicao={edicaoAtiva} setView={setView} />
-        )}
-        {view === 'arquivo' && (
-          <ArquivoView setView={setView} setEdicaoAtiva={setEdicaoAtiva} />
         )}
         {view === 'mapa' && (
           <MapaView setView={setView} setEdicaoAtiva={setEdicaoAtiva} />

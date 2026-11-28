@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { EDICOES, getEditionCopy, getEditionKiez, normalizeEmail, parseEditionDate, setCookie } from '../lib/site'
-import '../linha.css'
+import { EDICOES, DIARIO, getEditionCopy, getEditionKiez, getEditionKiezes, getEditionSeriesLabel, normalizeEmail, parseEditionDate, setCookie } from '../lib/site'
+import '../indice.css'
 
-export function SubscribeForm() {
+function SubscribeForm() {
   const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null)
@@ -60,15 +60,38 @@ export function SubscribeForm() {
   )
 }
 
-function shortDate(dateString, locale) {
-  const parsed = parseEditionDate(dateString)
-  if (!parsed) return dateString
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(parsed).replace('.', '')
+function numericDate(dateString) {
+  const d = parseEditionDate(dateString)
+  if (!d) return dateString
+  const pad = n => String(n).padStart(2, '0')
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`
 }
 
 export default function HomeView({ setView, setEdicaoAtiva }) {
-  const { t, i18n } = useTranslation()
-  const locale = i18n.resolvedLanguage === 'de' ? 'de-DE' : i18n.resolvedLanguage === 'en' ? 'en-GB' : 'pt-BR'
+  const { t } = useTranslation()
+  const [query, setQuery] = useState('')
+  const [selectedKiez, setSelectedKiez] = useState('all')
+  const [kiezMenuOpen, setKiezMenuOpen] = useState(false)
+  const kiezMenuRef = useRef(null)
+  const kiezes = getEditionKiezes(EDICOES)
+
+  useEffect(() => {
+    function handlePointerDown(event) {
+      if (kiezMenuRef.current && !kiezMenuRef.current.contains(event.target)) setKiezMenuOpen(false)
+    }
+    document.addEventListener('mousedown', handlePointerDown)
+    return () => document.removeEventListener('mousedown', handlePointerDown)
+  }, [])
+
+  const q = query.trim().toLowerCase()
+  const filtered = EDICOES.filter(edicao => {
+    const copy = getEditionCopy(edicao, t)
+    const matchesKiez = selectedKiez === 'all' || getEditionKiez(copy.bairro) === selectedKiez
+    return matchesKiez && (!q ||
+      copy.titulo.toLowerCase().includes(q) ||
+      (copy.teaser || '').toLowerCase().includes(q) ||
+      (copy.bairro || '').toLowerCase().includes(q))
+  })
 
   function open(edicao) {
     setEdicaoAtiva(edicao)
@@ -77,65 +100,81 @@ export default function HomeView({ setView, setEdicaoAtiva }) {
   }
 
   return (
-    <div className="linha-view">
-      <aside className="linha-intro">
-        <div className="linha-intro-inner">
-          <p className="linha-badge">
-            <b>U1</b>
-            <span>{t('line.direction')}</span>
-          </p>
-          <h1 className="linha-title">
-            {t('line.titleStart')} <em>{t('line.titleEnd')}</em>.
-          </h1>
-          <p className="linha-lede">{t('line.lede')}</p>
-          <ul className="linha-legend">
-            <li><i className="lg-stop" />{t('line.legendStop')}</li>
-            <li><i className="lg-now" />{t('line.legendNow')}</li>
-            <li><i className="lg-next" />{t('line.legendNext')}</li>
-          </ul>
+    <div className="arquivo-view">
+      <header className="arquivo-header">
+        <h1 className="arquivo-title">{t('archive.titleStart')} <em>{t('archive.titleEnd')}</em>.</h1>
+        <div className="arquivo-side">
+          <p className="arquivo-kicker">{t('archive.kicker')}</p>
+          <p className="arquivo-lede">{t('archive.lede')}</p>
+          <dl className="arquivo-stats">
+            <div><dt>{EDICOES.length}</dt><dd>{t('archive.statEditions')}</dd></div>
+            <div><dt>{DIARIO.length}</dt><dd>{t('archive.statNotes')}</dd></div>
+            <div><dt>1</dt><dd>{t('archive.statDog')}</dd></div>
+          </dl>
           <SubscribeForm />
         </div>
-      </aside>
+      </header>
 
-      <ol className="linha-track" aria-label={t('home.editions')}>
-        {EDICOES.map((edicao, index) => {
+      <div className="arquivo-tools">
+        <input
+          className="arquivo-search"
+          type="search"
+          placeholder={t('home.searchPlaceholder')}
+          value={query}
+          onChange={event => setQuery(event.target.value)}
+        />
+        <div className="arquivo-kiez" ref={kiezMenuRef}>
+          <button
+            type="button"
+            className={`arquivo-kiez-trigger${selectedKiez !== 'all' ? ' active' : ''}`}
+            onClick={() => setKiezMenuOpen(v => !v)}
+            aria-haspopup="menu"
+            aria-expanded={kiezMenuOpen}
+          >
+            {selectedKiez === 'all' ? t('home.kiezMenu') : selectedKiez} ▾
+          </button>
+          {kiezMenuOpen && (
+            <div className="arquivo-kiez-menu" role="menu">
+              {['all', ...kiezes].map(k => (
+                <button
+                  key={k}
+                  type="button"
+                  className={selectedKiez === k ? 'active' : ''}
+                  onClick={() => { setSelectedKiez(k); setKiezMenuOpen(false) }}
+                >
+                  {k === 'all' ? t('home.allKiezes') : k}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="arquivo-table" role="table">
+        <div className="arquivo-row arquivo-head" role="row">
+          <span role="columnheader">Nº</span>
+          <span role="columnheader">{t('archive.colDate')}</span>
+          <span role="columnheader">Kiez</span>
+          <span role="columnheader">{t('archive.colTitle')}</span>
+          <span role="columnheader">{t('archive.colSeries')}</span>
+        </div>
+        {filtered.length === 0 && <p className="arquivo-empty">{t('home.noResults')}</p>}
+        {filtered.map(edicao => {
           const copy = getEditionCopy(edicao, t)
           return (
-            <li key={edicao.slug} className={`linha-stop${index === 0 ? ' is-now' : ''}`}>
-              <button type="button" className="linha-stop-btn" onClick={() => open(edicao)}>
-                <span className="linha-dot" aria-hidden="true" />
-                <span className="linha-stop-text">
-                  <span className="linha-stop-meta">
-                    {getEditionKiez(copy.bairro)} · Nº {String(edicao.id).padStart(2, '0')} · {shortDate(edicao.data, locale)}
-                  </span>
-                  <span className="linha-stop-title">{copy.titulo}</span>
-                  <span className="linha-stop-teaser">{copy.teaser}</span>
-                </span>
-                {edicao.capa && <img className="linha-stop-img" src={edicao.capa} alt="" loading="lazy" />}
-              </button>
-            </li>
+            <button key={edicao.slug} type="button" className="arquivo-row" role="row" onClick={() => open(edicao)}>
+              <span className="a-n">{String(edicao.id).padStart(2, '0')}</span>
+              <span className="a-d">{numericDate(edicao.data)}</span>
+              <span className="a-k">{getEditionKiez(copy.bairro)}</span>
+              <span className="a-t">
+                <span className="a-title">{copy.titulo}</span>
+                <span className="a-teaser">{copy.teaser}</span>
+              </span>
+              <span className="a-s"><span className="a-tag">{getEditionSeriesLabel(edicao)}</span></span>
+              {edicao.capa && <img className="a-img" src={edicao.capa} alt="" loading="lazy" />}
+            </button>
           )
         })}
-        <li className="linha-stop is-next">
-          <div className="linha-stop-btn">
-            <span className="linha-dot" aria-hidden="true" />
-            <span className="linha-stop-text">
-              <span className="linha-stop-meta">{t('line.nextLabel')}</span>
-              <span className="linha-stop-title">
-                {t('line.nextName')} <span className="linha-conexao">{t('line.transfer')}</span>
-              </span>
-              <span className="linha-stop-teaser">{t('line.nextTeaser')}</span>
-            </span>
-          </div>
-        </li>
-      </ol>
-      <div className="linha-archive-link">
-        <button type="button" onClick={() => { setView('arquivo'); window.scrollTo(0, 0) }}>
-          {t('line.seeArchive')} →
-        </button>
-      </div>
-      <div className="linha-subscribe-mobile">
-        <SubscribeForm />
       </div>
     </div>
   )

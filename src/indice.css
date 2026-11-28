@@ -1,0 +1,266 @@
+/* ── Home em formato de índice ── */
+
+/* A home deixa de ter a foto por trás do menu */
+.view-home .site-nav {
+  position: relative;
+  background: var(--black);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.arquivo-view {
+  background: var(--bg);
+  min-height: calc(100vh - var(--nav-h));
+  padding-bottom: 80px;
+}
+
+.arquivo-header {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  padding: 56px 40px 36px;
+  border-bottom: 1px solid currentColor;
+}
+
+.arquivo-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(48px, 6.4vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.arquivo-title em { font-style: italic; }
+
+.arquivo-side { align-self: end; }
+
+.arquivo-kicker {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin: 0 0 10px;
+}
+
+.arquivo-lede {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.arquivo-stats {
+  display: flex;
+  gap: 24px;
+  margin: 18px 0 0;
+}
+
+.arquivo-stats dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.arquivo-stats dd {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.arquivo-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.arquivo-search {
+  width: 240px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  padding: 6px 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  outline: none;
+}
+
+.arquivo-search:focus { border-color: var(--yellow); }
+
+.arquivo-kiez { position: relative; white-space: nowrap; }
+
+.arquivo-kiez-trigger,
+.arquivo-kiez-menu button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.arquivo-kiez-trigger.active { box-shadow: inset 0 -2px 0 var(--yellow); }
+
+.arquivo-kiez-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+}
+
+.arquivo-kiez-menu button { text-align: left; }
+.arquivo-kiez-menu button.active { color: var(--gray); }
+
+.arquivo-row {
+  display: grid;
+  grid-template-columns: 56px 110px 170px 1fr 120px;
+  gap: 20px;
+  align-items: baseline;
+  width: 100%;
+  padding: 20px 40px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  position: relative;
+}
+
+.arquivo-head {
+  cursor: default;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.a-n, .a-d, .a-k {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.a-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.a-t { max-width: 470px; }
+
+.a-teaser {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+.a-tag {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.a-img {
+  position: absolute;
+  right: 160px;
+  top: 50%;
+  width: 150px;
+  height: 196px;
+  object-fit: cover;
+  transform: translateY(-50%) rotate(2deg) scale(0.96);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+  z-index: 3;
+}
+
+.arquivo-row:not(.arquivo-head):hover,
+.arquivo-row:not(.arquivo-head):focus-visible {
+  background: var(--black);
+  color: #f1eee8;
+  outline: none;
+}
+
+.arquivo-row:hover .a-n,
+.arquivo-row:focus-visible .a-n { color: var(--yellow); }
+.arquivo-row:hover .a-title { font-style: italic; }
+.arquivo-row:hover .a-teaser, .arquivo-row:hover .a-d, .arquivo-row:hover .a-k { color: #aaa; }
+
+@media (hover: hover) {
+  .arquivo-row:hover .a-img {
+    opacity: 1;
+    transform: translateY(-50%) rotate(2deg) scale(1);
+  }
+}
+
+.arquivo-empty {
+  padding: 32px 40px;
+  font-family: var(--font-body);
+  color: var(--gray);
+}
+
+html[data-theme="dark"] .arquivo-row:not(.arquivo-head):hover { background: #f1eee8; color: #111; }
+html[data-theme="dark"] .arquivo-row:hover .a-teaser,
+html[data-theme="dark"] .arquivo-row:hover .a-d,
+html[data-theme="dark"] .arquivo-row:hover .a-k { color: #555; }
+html[data-theme="dark"] .arquivo-row:hover .a-n { color: #8a7a10; }
+
+
+
+/* inscrição no cabeçalho claro (o estilo antigo era branco sobre a foto) */
+.arquivo-side .subscribe-box { margin: 28px 0 0; max-width: none; }
+.arquivo-side .subscribe-label { color: var(--gray); }
+.arquivo-side .subscribe-form { border-bottom-color: currentColor; }
+.arquivo-side .subscribe-input { color: inherit; text-align: left; background: transparent; }
+.arquivo-side .subscribe-input::placeholder { color: var(--gray); }
+.arquivo-side .subscribe-btn { color: inherit; border-color: var(--border); }
+.arquivo-side .subscribe-btn:hover:not(:disabled) { color: #8a6e00; }
+.arquivo-side .subscribe-success { color: var(--gray); }
+html[data-theme="dark"] .arquivo-side .subscribe-input { background: transparent; }
+html[data-theme="dark"] .arquivo-side .subscribe-btn:hover:not(:disabled) { color: var(--yellow); }
+
+/* ---------- Celular ---------- */
+@media (max-width: 860px) {
+
+  .arquivo-header { grid-template-columns: 1fr; gap: 20px; padding: 36px 20px 24px; }
+  .arquivo-tools { padding: 12px 20px; justify-content: space-between; }
+  .arquivo-search { width: 100%; }
+  .arquivo-head { display: none; }
+  .arquivo-row { grid-template-columns: 1fr; gap: 4px; padding: 18px 20px; }
+  .a-n, .a-k, .a-s { display: none; }
+  .a-img { display: none; }
+}

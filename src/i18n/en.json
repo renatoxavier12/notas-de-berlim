@@ -155,20 +155,6 @@
     "copied": "✓ PIX key copied",
     "note": "Any amount, once or whenever you like. PIX is a Brazilian payment system."
   },
-  "line": {
-    "direction": "towards Warschauer Str.",
-    "titleStart": "Every piece is a",
-    "titleEnd": "station",
-    "lede": "Notes on living in Berlin, laid out like a U-Bahn line. The next stop already has a name.",
-    "legendStop": "published edition",
-    "legendNow": "you are here",
-    "legendNext": "next station",
-    "nextLabel": "Next station · Dec 2026",
-    "nextName": "London",
-    "transfer": "Change here",
-    "nextTeaser": "The notebook continues across the Channel.",
-    "seeArchive": "See the full index"
-  },
   "archive": {
     "titleStart": "An open notebook about living in",
     "titleEnd": "Berlin",
