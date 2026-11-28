@@ -8,7 +8,9 @@
     "map": "Karte",
     "about": "Über",
     "themeLight": "Heller Modus",
-    "themeDark": "Dunkler Modus"
+    "themeDark": "Dunkler Modus",
+    "diary": "Tagebuch",
+    "support": "Unterstützen"
   },
   "common": {
     "loading": "Wird geladen...",
@@ -126,5 +128,31 @@
       "teaser": "Banho do Tião, café no Reuterkiez, leiteira queimada e a sensação de que o presente sempre escapa.",
       "date": "26 de março de 2026"
     }
+  },
+  "diary": {
+    "title": "Tagebuch",
+    "subtitle": "Notizen des Tages aus Berlin.",
+    "kindVideo": "Video",
+    "kindPhoto": "Foto",
+    "kindNote": "Notiz",
+    "videoTitle": "Tagebuch-Video",
+    "play": "Video abspielen",
+    "like": "Gefällt mir",
+    "liked": "Gefällt dir",
+    "unlike": "Gefällt mir entfernen",
+    "comment": "Kommentieren",
+    "close": "Schließen"
+  },
+  "support": {
+    "back": "← Archiv",
+    "kicker": "DAS PROJEKT UNTERSTÜTZEN",
+    "title": "Dieses Projekt gibt es, weil du es liest.",
+    "subtitle": "Eine kleine Geste hält das Notizbuch am Leben.",
+    "p1": "Notizen aus Berlin hat keine Werbung. Keine Paywall. Keinen Algorithmus, der dich festhalten will. Es ist ein offenes Notizbuch, Texte über das Leben in Berlin, schnell geschrieben zwischen einer Recherche und der nächsten, zwischen Supermarkt und U-Bahn.",
+    "p2": "Das am Leben zu halten kostet wenig Geld und viel Zeit. Wenn dich eine Ausgabe zum Lächeln oder Nachdenken gebracht hat, oder neugierig auf einen Ort, an dem du nie warst, kannst du mit einem beliebigen Betrag etwas zurückgeben.",
+    "p3": "Jede Unterstützung geht direkt ins Projekt, in Hosting und Domain, und dahin, dass ich weiterschreiben kann, ohne daraus eine Pflicht zu machen.",
+    "copy": "PIX-Schlüssel kopieren",
+    "copied": "✓ PIX-Schlüssel kopiert",
+    "note": "Jeder Betrag, einmalig oder wann immer du willst. PIX ist ein brasilianisches Zahlungssystem."
   }
 }

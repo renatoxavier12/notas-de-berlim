@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 const PIX_KEY = '556945b8-d34c-4f62-83b5-eca24317b69c'
 
 export default function ApoiarView({ setView }) {
+  const { t } = useTranslation()
   const [copied, setCopied] = useState(false)
 
   async function copiar() {
@@ -23,25 +25,25 @@ export default function ApoiarView({ setView }) {
   return (
     <div className="apoiar-view">
       <div className="apoiar-inner">
-        <button className="back-btn" onClick={() => setView('home')}>← Arquivo</button>
+        <button className="back-btn" onClick={() => setView('home')}>{t('support.back')}</button>
 
         <header className="apoiar-header">
-          <p className="home-kicker">APOIAR O PROJETO</p>
-          <h1 className="apoiar-title">Este projeto existe porque você lê.</h1>
-          <p className="apoiar-subtitle">Um gesto pequeno mantém o caderno vivo.</p>
+          <p className="home-kicker">{t('support.kicker')}</p>
+          <h1 className="apoiar-title">{t('support.title')}</h1>
+          <p className="apoiar-subtitle">{t('support.subtitle')}</p>
         </header>
 
         <div className="apoiar-body">
-          <p>Notas de Berlim não tem anúncios. Não tem paywall. Não tem algoritmo tentando te prender. É um caderno aberto, textos sobre viver em Berlim, escritos às pressas entre uma pesquisa e outra, entre um mercado e um U-Bahn.</p>
-          <p>Manter isso vivo tem um custo pequeno em dinheiro e um custo grande em tempo. Se uma edição te fez sorrir, pensar, ou sentir curiosidade por um lugar que você nunca visitou, você pode retribuir com qualquer valor.</p>
-          <p>Todo apoio vai direto para o projeto, hospedagem, domínio, e para que eu continue escrevendo sem transformar isso em obrigação.</p>
+          <p>{t('support.p1')}</p>
+          <p>{t('support.p2')}</p>
+          <p>{t('support.p3')}</p>
         </div>
 
         <div className="apoiar-actions">
           <button className="apoiar-btn" onClick={copiar}>
-            {copied ? '✓ Chave PIX copiada' : 'Copiar chave PIX'}
+            {copied ? t('support.copied') : t('support.copy')}
           </button>
-          <p className="apoiar-note">Qualquer valor, uma vez só ou quando quiser.</p>
+          <p className="apoiar-note">{t('support.note')}</p>
         </div>
       </div>
     </div>

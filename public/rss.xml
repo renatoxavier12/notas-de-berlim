@@ -5,20 +5,41 @@
     <link>https://notasdeberlim.com/</link>
     <description>Ensaios sobre a vida em Berlim.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Thu, 26 Mar 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 11 Apr 2026 07:00:00 GMT</lastBuildDate>
     <atom:link href="https://notasdeberlim.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Toca-discos na garupa</title>
+      <link>https://notasdeberlim.com/edicoes/toca-discos-na-garupa</link>
+      <guid>https://notasdeberlim.com/edicoes/toca-discos-na-garupa</guid>
+      <pubDate>Sat, 11 Apr 2026 07:00:00 GMT</pubDate>
+      <description>Saí de casa para comprar pão e voltei com um toca-discos suíço dos anos 1970.</description>
+    </item>
+    <item>
+      <title>Partículas do dia #1</title>
+      <link>https://notasdeberlim.com/edicoes/particulas-do-dia-1</link>
+      <guid>https://notasdeberlim.com/edicoes/particulas-do-dia-1</guid>
+      <pubDate>Tue, 31 Mar 2026 07:00:00 GMT</pubDate>
+      <description>Um café no Wrangelkiez, chuva sem guarda-chuva, crepúsculo depois. E feijão carioca em Kreuzberg.</description>
+    </item>
+    <item>
+      <title>Terceira Semana</title>
+      <link>https://notasdeberlim.com/edicoes/terceira-semana</link>
+      <guid>https://notasdeberlim.com/edicoes/terceira-semana</guid>
+      <pubDate>Thu, 26 Mar 2026 07:00:00 GMT</pubDate>
+      <description>Banho do Tião, café no Reuterkiez, leiteira queimada e a sensação de que o presente sempre escapa.</description>
+    </item>
     <item>
       <title>Segunda Semana</title>
       <link>https://notasdeberlim.com/edicoes/segunda-semana</link>
       <guid>https://notasdeberlim.com/edicoes/segunda-semana</guid>
-      <pubDate>Mon, 23 Mar 2026 08:00:00 +0100</pubDate>
+      <pubDate>Mon, 23 Mar 2026 07:00:00 GMT</pubDate>
       <description>Etiqueta na caixinha de correio, leiteira achada, e a Spätify na esquina.</description>
     </item>
     <item>
       <title>Primeira Semana</title>
       <link>https://notasdeberlim.com/edicoes/primeira-semana</link>
       <guid>https://notasdeberlim.com/edicoes/primeira-semana</guid>
-      <pubDate>Sat, 14 Mar 2026 08:00:00 +0100</pubDate>
+      <pubDate>Sat, 14 Mar 2026 07:00:00 GMT</pubDate>
       <description>Chegamos. O apartamento é Altbau, falta uma leiteira, e os alemães reciclam até o despertador.</description>
     </item>
   </channel>

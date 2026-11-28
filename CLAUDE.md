@@ -16,6 +16,8 @@ Blog pessoal sobre a experiência de viver em Berlim. Caderno de notas sobre o d
 - **Deploy:** automático via Vercel no push do GitHub (`main`)
 - **Comentários:** sistema customizado implementado
 - **Analytics:** Vercel Analytics
+- **Painel admin:** `/painel-x7k2`, senha via header `x-admin-secret` comparada com `ADMIN_SECRET`. Nunca pôr senha no código nem na URL (o repositório é público).
+- **RSS:** gerado no build por `scripts/build-rss.js`. Não editar `public/rss.xml` à mão.
 
 ---
 
@@ -35,6 +37,8 @@ capa: /capa-01.jpg
 ```
 
 Para publicar novo texto: criar arquivo `.md` em `src/edicoes/`, adicionar imagem de capa em `public/` se houver, fazer push.
+
+Imagens: JPG até ~1600 px, sem metadados de GPS. Vídeo: MP4 H.264. Nada de HEIC, MOV, .pages ou .docx no repositório.
 
 ---
 

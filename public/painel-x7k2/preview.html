@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" translate="no">
 <head>
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Preview de Email — Notas de Berlim</title>
@@ -97,7 +98,23 @@
   </div>
 
   <script>
-    const SECRET = '421ad3dcee53f40d2810b759b69062dc'
+    // A senha não fica no código: é pedida uma vez e guardada só neste navegador.
+    function getSecret() {
+      let s = localStorage.getItem('nb_admin_secret')
+      if (!s) {
+        s = prompt('Senha de administração:')
+        if (s) localStorage.setItem('nb_admin_secret', s)
+      }
+      return s || ''
+    }
+
+    function adminFetch(url, opts = {}) {
+      return fetch(url, { ...opts, headers: { ...(opts.headers || {}), 'x-admin-secret': getSecret() } })
+        .then(res => {
+          if (res.status === 401) localStorage.removeItem('nb_admin_secret')
+          return res
+        })
+    }
 
     function getSlug() {
       return document.getElementById('slug').value.trim()
@@ -113,9 +130,20 @@
       const slug = getSlug()
       if (!slug) { setStatus('Digite o slug', 'err'); return }
 
-      const url = `/api/email-preview?slug=${encodeURIComponent(slug)}&secret=${SECRET}`
-      document.getElementById('preview-area').innerHTML = `<iframe src="${url}" title="Preview do email"></iframe>`
-      setStatus('', '')
+      setStatus('Carregando...', 'loading')
+      adminFetch(`/api/email-preview?slug=${encodeURIComponent(slug)}`)
+        .then(async res => {
+          const html = await res.text()
+          if (!res.ok) { setStatus('Erro: ' + html, 'err'); return }
+          const frame = document.createElement('iframe')
+          frame.title = 'Preview do email'
+          frame.srcdoc = html
+          const area = document.getElementById('preview-area')
+          area.innerHTML = ''
+          area.appendChild(frame)
+          setStatus('', '')
+        })
+        .catch(() => setStatus('Erro de conexão', 'err'))
     }
 
     async function sendTest() {
@@ -126,7 +154,7 @@
 
       setStatus('Enviando...', 'loading')
       try {
-        const res = await fetch(`/api/send-test?slug=${encodeURIComponent(slug)}&email=${encodeURIComponent(testEmail)}&secret=${SECRET}`)
+        const res = await adminFetch(`/api/send-test?slug=${encodeURIComponent(slug)}&email=${encodeURIComponent(testEmail)}`)
         const data = await res.json()
         if (res.ok) {
           setStatus('Email de teste enviado!', 'ok')
@@ -147,7 +175,7 @@
 
       setStatus('Enviando para todos...', 'loading')
       try {
-        const res = await fetch(`/api/send-all?slug=${encodeURIComponent(slug)}&secret=${SECRET}`, { method: 'POST' })
+        const res = await adminFetch(`/api/send-all?slug=${encodeURIComponent(slug)}`, { method: 'POST' })
         const data = await res.json()
         if (res.ok) {
           setStatus(`Enviado! Campanha #${data.campaignId}`, 'ok')

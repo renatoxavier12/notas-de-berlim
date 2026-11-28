@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-rss.js && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "publish": "node --env-file=.env.local publish.js"

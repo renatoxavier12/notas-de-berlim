@@ -16,6 +16,12 @@ const DiarioView = lazy(() => import('./routes/DiarioView'))
 function Nav({ view, edicaoAtiva, setView, dark, setDark }) {
   const { t } = useTranslation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [menuView, setMenuView] = useState(view)
+  // Fecha o menu quando a página muda (inclusive pelo botão voltar)
+  if (menuView !== view) {
+    setMenuView(view)
+    setMobileMenuOpen(false)
+  }
   const timelineEditions = edicaoAtiva ? getEditionsForSeries(edicaoAtiva) : []
   const seriesLabel = edicaoAtiva ? getEditionSeriesLabel(edicaoAtiva) : ''
 
@@ -31,10 +37,6 @@ function Nav({ view, edicaoAtiva, setView, dark, setDark }) {
     window.dispatchEvent(new PopStateEvent('popstate'))
     setMobileMenuOpen(false)
   }
-
-  useEffect(() => {
-    setMobileMenuOpen(false)
-  }, [view])
 
   return (
     <nav className={`site-nav ${mobileMenuOpen ? 'menu-open' : ''}`}>
@@ -88,13 +90,13 @@ function Nav({ view, edicaoAtiva, setView, dark, setDark }) {
           className={view === 'diario' ? 'active' : ''}
           onClick={() => navigate('diario')}
         >
-          Diário
+          {t('nav.diary')}
         </button>
         <button
           className="nav-apoiar"
           onClick={() => navigate('apoiar')}
         >
-          Apoiar
+          {t('nav.support')}
         </button>
         <button
           className={view === 'sobre' ? 'active' : ''}
@@ -136,8 +138,6 @@ function LoadingFallback() {
 }
 
 function App() {
-  const { i18n } = useTranslation()
-
   // Admin panel — standalone, no nav
   if (window.location.pathname === '/admin') {
     return (
@@ -149,6 +149,11 @@ function App() {
     )
   }
 
+  return <SiteApp />
+}
+
+function SiteApp() {
+  const { i18n } = useTranslation()
   const initialRoute = routeStateFromPath(window.location.pathname)
   const [view, setView] = useState(initialRoute.view)
   const [edicaoAtiva, setEdicaoAtiva] = useState(initialRoute.edicao)

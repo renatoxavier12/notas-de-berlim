@@ -8,7 +8,9 @@
     "map": "Map",
     "about": "About",
     "themeLight": "Light mode",
-    "themeDark": "Dark mode"
+    "themeDark": "Dark mode",
+    "diary": "Diary",
+    "support": "Support"
   },
   "common": {
     "loading": "Loading...",
@@ -126,5 +128,31 @@
       "teaser": "Banho do Tião, café no Reuterkiez, leiteira queimada e a sensação de que o presente sempre escapa.",
       "date": "26 de março de 2026"
     }
+  },
+  "diary": {
+    "title": "Diary",
+    "subtitle": "Daily notes from Berlin.",
+    "kindVideo": "Video",
+    "kindPhoto": "Photo",
+    "kindNote": "Note",
+    "videoTitle": "Diary video",
+    "play": "Play video",
+    "like": "Like",
+    "liked": "Liked",
+    "unlike": "Remove like",
+    "comment": "Comment",
+    "close": "Close"
+  },
+  "support": {
+    "back": "← Archive",
+    "kicker": "SUPPORT THE PROJECT",
+    "title": "This project exists because you read it.",
+    "subtitle": "A small gesture keeps the notebook alive.",
+    "p1": "Notes from Berlin has no ads. No paywall. No algorithm trying to hook you. It is an open notebook, texts about living in Berlin, written in a hurry between one piece of research and the next, between a supermarket and a U-Bahn.",
+    "p2": "Keeping it alive costs a little money and a lot of time. If an edition made you smile, think, or feel curious about a place you have never been, you can give back with any amount.",
+    "p3": "All support goes straight to the project, hosting, the domain, and to letting me keep writing without turning it into an obligation.",
+    "copy": "Copy PIX key",
+    "copied": "✓ PIX key copied",
+    "note": "Any amount, once or whenever you like. PIX is a Brazilian payment system."
   }
 }

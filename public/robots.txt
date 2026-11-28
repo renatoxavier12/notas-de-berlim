@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /painel-x7k2/
+Disallow: /admin
 Sitemap: https://notasdeberlim.com/sitemap.xml
