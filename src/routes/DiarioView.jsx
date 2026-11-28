@@ -10,7 +10,7 @@ const IconHeart = ({ filled }) => (
 )
 
 function DiarioComments({ slug }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [comments, setComments] = useState([])
   const [formData, setFormData] = useState({ name: '', text: '', honeypot: '' })
   const [status, setStatus] = useState(null)
@@ -44,7 +44,7 @@ function DiarioComments({ slug }) {
             <div key={c.id} className="comment-item">
               <div className="comment-header">
                 <span className="comment-author">{c.name}</span>
-                <span className="comment-date">{new Date(c.timestamp).toLocaleDateString('pt-BR')}</span>
+                <span className="comment-date">{new Date(c.timestamp).toLocaleDateString(i18n.language)}</span>
               </div>
               <p className="comment-text">{c.text}</p>
             </div>
@@ -84,12 +84,13 @@ function isLocalVideo(url) {
 }
 
 function getDiarioKind(post) {
-  if (post.video && (youtubeId(post.video) || isLocalVideo(post.video))) return 'Vídeo'
-  if (post.foto) return 'Foto'
-  return 'Nota'
+  if (post.video && (youtubeId(post.video) || isLocalVideo(post.video))) return 'kindVideo'
+  if (post.foto) return 'kindPhoto'
+  return 'kindNote'
 }
 
 function DiarioPost({ post }) {
+  const { t } = useTranslation()
   const likeKey = `nb_like_diario_${post.slug}`
   const [liked, setLiked] = useState(() => getCookie(likeKey) === 'true')
   const [showComments, setShowComments] = useState(false)
@@ -107,7 +108,7 @@ function DiarioPost({ post }) {
     <article className="diario-post">
       <div className="diario-meta-row">
         <time className="diario-data">{post.data}</time>
-        <span className="diario-kind">{kind}</span>
+        <span className="diario-kind">{t(`diary.${kind}`)}</span>
       </div>
       <div className="diario-texto">
         <ReactMarkdown>{post.content}</ReactMarkdown>
@@ -122,7 +123,7 @@ function DiarioPost({ post }) {
               type="button"
               className="diario-video-trigger"
               onClick={() => setVideoOpen(true)}
-              aria-label="Reproduzir vídeo"
+              aria-label={t('diary.play')}
             >
               <div
                 className="diario-video-backdrop"
@@ -140,7 +141,7 @@ function DiarioPost({ post }) {
           {videoOpen && (
             <iframe
               src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
-              title="Vídeo do Diário"
+              title={t('diary.videoTitle')}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -161,16 +162,16 @@ function DiarioPost({ post }) {
         <button
           className={`diario-like${liked ? ' liked' : ''}`}
           onClick={toggleLike}
-          aria-label={liked ? 'Remover curtida' : 'Curtir'}
+          aria-label={liked ? t('diary.unlike') : t('diary.like')}
         >
           <IconHeart filled={liked} />
-          <span>{liked ? 'Curtido' : 'Curtir'}</span>
+          <span>{liked ? t('diary.liked') : t('diary.like')}</span>
         </button>
         <button
           className="diario-comment-toggle"
           onClick={() => setShowComments(v => !v)}
         >
-          {showComments ? 'Fechar' : 'Comentar'}
+          {showComments ? t('diary.close') : t('diary.comment')}
         </button>
       </div>
       {showComments && <DiarioComments slug={post.slug} />}
@@ -179,15 +180,16 @@ function DiarioPost({ post }) {
 }
 
 export default function DiarioView() {
+  const { t } = useTranslation()
   return (
     <div className="diario-view">
       <div className="diario-inner">
         <header className="diario-header">
           <div className="diario-kicker-row">
-            <p className="home-kicker">BERLIM, 2026</p>
+            <p className="home-kicker">{t('home.kicker')}</p>
           </div>
-          <h1 className="diario-titulo">Diário</h1>
-          <p className="diario-subtitulo">Notas do dia em Berlim.</p>
+          <h1 className="diario-titulo">{t('diary.title')}</h1>
+          <p className="diario-subtitulo">{t('diary.subtitle')}</p>
         </header>
         <div className="diario-feed">
           {DIARIO.map(post => (

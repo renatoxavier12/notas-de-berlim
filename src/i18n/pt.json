@@ -8,7 +8,9 @@
     "map": "Mapa",
     "about": "Sobre",
     "themeLight": "Modo claro",
-    "themeDark": "Modo escuro"
+    "themeDark": "Modo escuro",
+    "diary": "Diário",
+    "support": "Apoiar"
   },
   "common": {
     "loading": "Carregando...",
@@ -129,5 +131,31 @@
       "title": "Toca-discos na garupa",
       "teaser": "Saí de casa para comprar pão e voltei com um toca-discos suíço dos anos 1970."
     }
+  },
+  "diary": {
+    "title": "Diário",
+    "subtitle": "Notas do dia em Berlim.",
+    "kindVideo": "Vídeo",
+    "kindPhoto": "Foto",
+    "kindNote": "Nota",
+    "videoTitle": "Vídeo do Diário",
+    "play": "Reproduzir vídeo",
+    "like": "Curtir",
+    "liked": "Curtido",
+    "unlike": "Remover curtida",
+    "comment": "Comentar",
+    "close": "Fechar"
+  },
+  "support": {
+    "back": "← Arquivo",
+    "kicker": "APOIAR O PROJETO",
+    "title": "Este projeto existe porque você lê.",
+    "subtitle": "Um gesto pequeno mantém o caderno vivo.",
+    "p1": "Notas de Berlim não tem anúncios. Não tem paywall. Não tem algoritmo tentando te prender. É um caderno aberto, textos sobre viver em Berlim, escritos às pressas entre uma pesquisa e outra, entre um mercado e um U-Bahn.",
+    "p2": "Manter isso vivo tem um custo pequeno em dinheiro e um custo grande em tempo. Se uma edição te fez sorrir, pensar, ou sentir curiosidade por um lugar que você nunca visitou, você pode retribuir com qualquer valor.",
+    "p3": "Todo apoio vai direto para o projeto, hospedagem, domínio, e para que eu continue escrevendo sem transformar isso em obrigação.",
+    "copy": "Copiar chave PIX",
+    "copied": "✓ Chave PIX copiada",
+    "note": "Qualquer valor, uma vez só ou quando quiser."
   }
 }

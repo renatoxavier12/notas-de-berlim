@@ -90,13 +90,13 @@ function Nav({ view, edicaoAtiva, setView, dark, setDark }) {
           className={view === 'diario' ? 'active' : ''}
           onClick={() => navigate('diario')}
         >
-          Diário
+          {t('nav.diary')}
         </button>
         <button
           className="nav-apoiar"
           onClick={() => navigate('apoiar')}
         >
-          Apoiar
+          {t('nav.support')}
         </button>
         <button
           className={view === 'sobre' ? 'active' : ''}
